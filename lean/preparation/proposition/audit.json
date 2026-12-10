@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The row definition includes time zero as the initial condition for every later time.",
+      "clause": "single-seed",
+      "conclusion": "At time zero each row has exactly one active site, namely the integer coordinate zero.",
+      "definitions": "The expression decide (r = 0) gives true at the origin and false at every other site.",
+      "dependencies": "The base equation uses decidable equality on integers and feeds the recurrence for both local rules.",
+      "hypotheses": "The seed at the origin is fixed by the question and shared by the two deterministic evolutions.",
+      "nonvacuity": "The initial row is an explicit function on the entire integer lattice and contains the origin.",
+      "quantifiers": "The initial condition fixes time zero and specifies a Boolean value at every integer site for each rule.",
+      "scope_and_credit": "Section 3 sets the single seed for Rule 22 and section 7 applies the same convention to Rule 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor equation applies from m = 0 onward, and both neighbors exist for every integer site.",
+      "clause": "synchronous-update",
+      "conclusion": "Every site on the successor row uses the same predecessor time, implementing synchronous updates.",
+      "definitions": "The three inputs to g are the previous row values at r − 1, r, and r + 1 in that order.",
+      "dependencies": "The update uses the origin seed and the fixed local rules, with integer coordinate addition and subtraction.",
+      "hypotheses": "The predecessor row and a fixed three-input Boolean rule determine each successor value.",
+      "nonvacuity": "Primitive recursion yields each row function, including at negative and positive coordinates.",
+      "quantifiers": "For each natural time m and integer site r, the successor equation defines the value at time m + 1.",
+      "scope_and_credit": "The bi-infinite synchronous model is in section 1 and the neighborhood order agrees with section 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both formulas evaluate to false on three false inputs, which provides the quiescent background.",
+      "clause": "local-rules",
+      "conclusion": "Rule 30 uses the quadratic term bc, and Rule 22 uses the cubic term abc after the common xor terms.",
+      "definitions": "Boolean xor denotes addition over F₂ and Boolean conjunction denotes multiplication over F₂.",
+      "dependencies": "The Boolean rules are passed to the row recurrence and then to the full-row support count.",
+      "hypotheses": "The variables a, b and c are the left, central and right inputs to the same synchronous update.",
+      "nonvacuity": "The formulas define concrete rules on all eight possible triples and apply to the same seed.",
+      "quantifiers": "Each rule is a total operation on all triples of Boolean states, including the all-zero triple.",
+      "scope_and_credit": "Equation (1) gives the Rule 22 formula, and Proposition 1 gives the Rule 30 formula in section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The support includes every active site of either sign and includes the origin whenever it is active.",
+      "clause": "full-row-support",
+      "conclusion": "The resulting natural counts measure the entire rows for Rules 30 and 22 in equation (11).",
+      "definitions": "Set.ncard measures the subset of integer sites whose Boolean state is true, representing state one.",
+      "dependencies": "The set is defined by the row recurrence. The finite interval bound follows from the seed and quiescence.",
+      "hypotheses": "The cardinals used in the deviation apply the support definition to the two fixed quiescent rules.",
+      "nonvacuity": "The quiescent single seed yields finite supports for both rule specializations at every natural time.",
+      "quantifiers": "At each natural time the set comprehension runs over all integer sites of the selected row.",
+      "scope_and_credit": "Definition 2 introduces the full-row support, and section 7 explicitly uses it for both summands.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the interval consists of the origin, and at time m the two endpoints are included.",
+      "clause": "finite-support",
+      "conclusion": "If a site lies outside the interval at time m + 1, all three predecessors lie outside the previous interval and are zero.",
+      "definitions": "The interval from −m to m comprises all sites where the single seed could influence row m.",
+      "dependencies": "Finiteness follows by induction from the displayed Lean recurrence and rules and justifies the two uses of Set.ncard.",
+      "hypotheses": "The seed is zero away from 0 and both listed rules send the all-zero triple to zero.",
+      "nonvacuity": "The interval has 2m + 1 integer sites, so the full-row cardinalities of both specified rules are finite.",
+      "quantifiers": "For each natural time m and each of the two fixed rules, the bound applies to every active integer site.",
+      "scope_and_credit": "Sections 2 and 7 identify quiescence as the reason the supports are finite. The interval spells out that consequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two supports have equal cardinality the difference is zero. A smaller Rule 30 count gives a negative integer.",
+      "clause": "signed-deviation",
+      "conclusion": "A nonpositive difference means that the Rule 22 count is at least the Rule 30 count, including equality.",
+      "definitions": "Both natural support counts are cast to integers before subtracting the count for Rule 22 from that for Rule 30.",
+      "dependencies": "The difference depends on the full-row support definition and the two specified Boolean rule functions.",
+      "hypotheses": "The formula uses the two rows with the same initial seed and the same elapsed time.",
+      "nonvacuity": "Both finite counts define a signed value on every row including the rows where the difference is zero.",
+      "quantifiers": "The function epsilon assigns an integer to every natural row index, with positivity imposed in the final proposition.",
+      "scope_and_credit": "Section 7 equation (11) fixes the subtraction order and the next paragraph confirms both counts are for full rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial row and k = 0 are outside the target. At k = 1, 2 and 3 nonpositivity permits the observed equality.",
+      "clause": "positive-time-biconditional",
+      "conclusion": "The two directions assert that nonpositivity implies Mersenne membership and that every positive Mersenne index gives nonpositivity.",
+      "definitions": "The existential equality m = 2^k − 1 defines exactly the positive Mersenne row indices.",
+      "dependencies": "The final proposition uses the signed integer deviation, the natural power of two and the positive exponent bound.",
+      "hypotheses": "The positive-time guard restricts the assertion to rows after the initial seed, with both fixed rules understood.",
+      "nonvacuity": "The guard is satisfied at m = 1 and positive Mersenne indices such as 1 and 3 fall in the stated domain.",
+      "quantifiers": "The assertion quantifies over every natural m with m ≥ 1 and uses a natural witness k with k ≥ 1.",
+      "scope_and_credit": "Remark 3 reports the finite pattern and section 9 asks for exactness. The TrureTuring result refutes the implication from nonpositivity to Mersenne membership.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2200a0acad20916023f8fc540f741f727b084333c57636a2d1d2eb802f5f0566",
+  "repository": "lean4human/L4H-20261210-061948-F5E8-Rule30Rule22MersenneSignPattern",
+  "reviewer_operation": "site-review-V5_n27vb2QpkSEYUdVdjR4EbxC8cn2DSgqdPcgM5Jeg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question in section 9 refers back to the exact locations of nonpositivity in Remark 3. Its full positive-row reading follows that remark and the 128 positive-time data points described in section 7. The seven clauses cover the seed, synchronous update, both local rules, full-support finiteness and cardinality, the signed deviation, and both implications with their positive guards. The equality at the first three positive Mersenne rows accords with nonpositivity. The bounded observations and the strict-negativity question for later Mersenne rows have their own scope. The later TrureTuring declaration supplies a refutation of the exactness biconditional independently of the original paper.",
+  "source_digest": "80e6191da10ea2ff7610d35d730935e3a8395bffe8f1fbbf5c08e82943ee95ca",
+  "target_id": "proposition"
+}
