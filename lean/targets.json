@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061948-F5E8-Rule30Rule22MersenneSignPattern",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Evolve Rule 30 and Rule 22 on the integer lattice $\\mathbb{Z}$ from a single active cell at the origin. For $i\\in\\{30,22\\}$, let $\\eta_m^{(i)}(r)$ be the state at site $r$ after $m$ steps, and use the full-row support $S_m^{(i)}=\\{r\\in\\mathbb{Z}:\\eta_m^{(i)}(r)=1\\}$. Define the signed difference\n$$\\epsilon(m)=|S_m^{(30)}|-|S_m^{(22)}|.$$\nIs $\\epsilon(m)$ nonpositive exactly at the positive Mersenne times? That is, does\n$$\\forall m\\in\\mathbb{Z}_{\\ge 1},\\qquad \\epsilon(m)\\le 0\\ \\Longleftrightarrow\\ \\exists k\\in\\mathbb{Z}_{\\ge 1}\\ \\text{such that }m=2^k-1$$\nhold?",
+          "title": "The Rule 30 and Rule 22 Mersenne sign pattern (Chan-López–Martín-Ruiz)",
+          "value": "The question asks whether the Mersenne local maxima of the Rule 22 support count account for exactly the times when that count reaches or exceeds the Rule 30 count."
+        },
+        "zh": {
+          "statement": "在整数格点 $\\mathbb{Z}$ 上，以原点为唯一活跃格点，分别按规则 30 和规则 22 演化。对 $i\\in\\{30,22\\}$，记 $\\eta_m^{(i)}(r)$ 为演化 $m$ 步后格点 $r$ 的状态，整行支撑集为 $S_m^{(i)}=\\{r\\in\\mathbb{Z}:\\eta_m^{(i)}(r)=1\\}$。定义有符号的差\n$$\\epsilon(m)=|S_m^{(30)}|-|S_m^{(22)}|.$$\n$\\epsilon(m)$ 是否恰好在正梅森行号处非正？也就是说，下式是否成立？\n$$\\forall m\\in\\mathbb{Z}_{\\ge 1},\\qquad \\epsilon(m)\\le 0\\ \\Longleftrightarrow\\ \\exists k\\in\\mathbb{Z}_{\\ge 1},\\ m=2^k-1.$$",
+          "title": "规则 30 与规则 22 的梅森行号符号规律（Chan-López–Martín-Ruiz）",
+          "value": "此题追问，规则 22 的整行活跃格点数达到或超过规则 30 的行号，是否恰好就是规则 22 的支撑集基数在梅森行号处取得局部极大的那些行号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "E. Chan-López",
+          "A. Martín-Ruiz"
+        ],
+        "locator": "arXiv:2604.00165v3, §9, p. 15, “Is the sign pattern of Remark 3 exact for all k?” The nonpositivity pattern is stated in Remark 3, §7, p. 11.",
+        "path": "README.md",
+        "prior_credit": "Chan-López and Martín-Ruiz report the finite observation through row 256 in Remark 3. TrureTuring’s fixed theorem result refutes the universal biconditional at row 767, where the full-row counts are 763 for Rule 30 and 768 for Rule 22.",
+        "revision": "eb9cb426c0001867f3a3049b53243d3042adc2ea",
+        "sha256": "80e6191da10ea2ff7610d35d730935e3a8395bffe8f1fbbf5c08e82943ee95ca"
+      },
+      "state": "preparing",
+      "target_digest": "b2f1ded62c8d2fb29d123603830988387934ba2ca293e4447056b4bc43436ff2"
+    }
+  }
 }
