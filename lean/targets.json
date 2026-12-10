@@ -24,6 +24,30 @@
           "value": "此题追问，规则 22 的整行活跃格点数达到或超过规则 30 的行号，是否恰好就是规则 22 的支撑集基数在梅森行号处取得局部极大的那些行号。"
         }
       },
+      "review": {
+        "boundary_cases": "Time zero supplies the seed. The target begins with row one and exponent one, and the nonpositive comparison includes zero as at the first three positive Mersenne times.",
+        "correspondence": {
+          "conclusion": "For every positive m, the integer difference of the Rule 30 and Rule 22 counts is nonpositive exactly when m = 2^k − 1 for a positive exponent k.",
+          "correspondence": "The audited Lean definitions use Bool-valued integer rows, Set.ncard for their full supports and integer subtraction for epsilon. The target gives the exactness reading of the question as an unbounded biconditional.",
+          "definitions": "Definitions of the synchronous row, the two Boolean rules, full-row support and signed deviation follow sections 1–3 and equation (11) of section 7.",
+          "hypotheses": "Both rules act on the integer lattice from the single active origin. Time in the questioned equivalence is positive.",
+          "reviewer": "site-review-V5_n27vb2QpkSEYUdVdjR4EbxC8cn2DSgqdPcgM5Jeg",
+          "scope": "The question extends the finite nonpositivity pattern. The strict-negativity assertion at Mersenne indices for every k ≥ 4 is an independent aspect of Remark 3 with no resolution in this citation.",
+          "source_statement": "In arXiv:2604.00165v3, section 9, page 15 asks whether the sign pattern of Remark 3 is exact for all k. Remark 3 on page 11 reports a finite nonpositivity pattern using the word precisely."
+        },
+        "dependencies": "The target uses Mathlib integer, natural, Boolean and finite-set cardinality operations. Quiescence and the seed imply full-support finiteness under the recurrence.",
+        "domains": "The lattice coordinates and signed deviation are integers. Time and exponent are naturals, with positive guards in the biconditional. Local states are Booleans.",
+        "evidence": {
+          "audit_sha256": "11eb7cb89a41036a53d51866b7bd002558e81f79d1ad0a1cdaf98a3da556d8de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2200a0acad20916023f8fc540f741f727b084333c57636a2d1d2eb802f5f0566"
+        },
+        "nonvacuity": "The explicitly defined rows give finite full supports at each time, and time one satisfies the positive-time guard with Mersenne witness k = 1.",
+        "preparer": "site-publication-eb9cb426c0001867f3a3049b53243d3042adc2ea",
+        "reviewer": "site-review-V5_n27vb2QpkSEYUdVdjR4EbxC8cn2DSgqdPcgM5Jeg",
+        "source_sha256": "80e6191da10ea2ff7610d35d730935e3a8395bffe8f1fbbf5c08e82943ee95ca",
+        "target_digest": "b2f1ded62c8d2fb29d123603830988387934ba2ca293e4447056b4bc43436ff2"
+      },
       "source": {
         "authors": [
           "E. Chan-López",
@@ -35,7 +59,7 @@
         "revision": "eb9cb426c0001867f3a3049b53243d3042adc2ea",
         "sha256": "80e6191da10ea2ff7610d35d730935e3a8395bffe8f1fbbf5c08e82943ee95ca"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b2f1ded62c8d2fb29d123603830988387934ba2ca293e4447056b4bc43436ff2"
     }
   }
