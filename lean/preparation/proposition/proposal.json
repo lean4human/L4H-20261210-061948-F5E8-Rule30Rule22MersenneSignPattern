@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $i\\in\\{30,22\\}$, $\\eta_0^{(i)}(0)=1$ and $\\eta_0^{(i)}(r)=0$ for every $r\\ne 0$.",
+      "id": "single-seed",
+      "lean_fragment": "def rule30Rule22Row (g : Bool → Bool → Bool → Bool) : ℕ → ℤ → Bool\n  | 0, r => decide (r = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The update is synchronous: the new state at $r$ is $g_i$ applied to the previous states at $r-1$, $r$, and $r+1$, in that order.",
+      "id": "synchronous-update",
+      "lean_fragment": "  | m + 1, r => g (rule30Rule22Row g m (r - 1)) (rule30Rule22Row g m r)\n      (rule30Rule22Row g m (r + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $a,b,c\\in\\{0,1\\}$, the rules are\n$$g_{30}(a,b,c)=a\\oplus b\\oplus c\\oplus bc,\\qquad g_{22}(a,b,c)=a\\oplus b\\oplus c\\oplus abc,$$\nwhere $\\oplus$ is addition in $\\mathbb{F}_2$.",
+      "id": "local-rules",
+      "lean_fragment": "def rule30Rule22G30 (a b c : Bool) : Bool := a ^^ b ^^ c ^^ (b && c)\n\ndef rule30Rule22G22 (a b c : Bool) : Bool := a ^^ b ^^ c ^^ (a && b && c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "use the full-row support $S_m^{(i)}=\\{r\\in\\mathbb{Z}:\\eta_m^{(i)}(r)=1\\}$.",
+      "id": "full-row-support",
+      "lean_fragment": "noncomputable def rule30Rule22SupportCard (g : Bool → Bool → Bool → Bool) (m : ℕ) : ℕ :=\n  Set.ncard {r : ℤ | rule30Rule22Row g m r = true}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both rules send an all-zero neighborhood to zero, so each support is contained in $[-m,m]\\cap\\mathbb{Z}$.",
+      "id": "finite-support",
+      "lean_fragment": "def rule30Rule22Row (g : Bool → Bool → Bool → Bool) : ℕ → ℤ → Bool\n  | 0, r => decide (r = 0)\n  | m + 1, r => g (rule30Rule22Row g m (r - 1)) (rule30Rule22Row g m r)\n      (rule30Rule22Row g m (r + 1))\n\n/-- The Boolean rules in Proposition 1 and equation (1). -/\ndef rule30Rule22G30 (a b c : Bool) : Bool := a ^^ b ^^ c ^^ (b && c)\n\ndef rule30Rule22G22 (a b c : Bool) : Bool := a ^^ b ^^ c ^^ (a && b && c)\n\n/-- Count active cells over the full row in Definition 2. -/\nnoncomputable def rule30Rule22SupportCard (g : Bool → Bool → Bool → Bool) (m : ℕ) : ℕ :=\n  Set.ncard {r : ℤ | rule30Rule22Row g m r = true}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the signed difference\n$$\\epsilon(m)=|S_m^{(30)}|-|S_m^{(22)}|.$$",
+      "id": "signed-deviation",
+      "lean_fragment": "noncomputable def rule30Rule22Eps (m : ℕ) : ℤ :=\n  (rule30Rule22SupportCard rule30Rule22G30 m : ℤ) -\n    (rule30Rule22SupportCard rule30Rule22G22 m : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\epsilon(m)$ nonpositive exactly at the positive Mersenne times? That is, does\n$$\\forall m\\in\\mathbb{Z}_{\\ge 1},\\qquad \\epsilon(m)\\le 0\\ \\Longleftrightarrow\\ \\exists k\\in\\mathbb{Z}_{\\ge 1}\\ \\text{such that }m=2^k-1$$\nhold?",
+      "id": "positive-time-biconditional",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → (rule30Rule22Eps m ≤ 0 ↔ ∃ k : ℕ, 1 ≤ k ∧ m = 2 ^ k - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-eb9cb426c0001867f3a3049b53243d3042adc2ea",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the exact nonpositivity pattern on all positive rows as a biconditional with positive Mersenne indices.",
+      "credit": "E. Chan-López and A. Martín-Ruiz state the finite pattern and ask about its exactness. The subsequent formal refutation is credited to TrureTuring.",
+      "motivation": "Rule 22 supplies a symmetric reference for comparing full-row support counts with Rule 30 from a single seed.",
+      "statement": "Evolve Rule 30 and Rule 22 on the integer lattice $\\mathbb{Z}$ from a single active cell at the origin. For $i\\in\\{30,22\\}$, let $\\eta_m^{(i)}(r)$ be the state at site $r$ after $m$ steps, and use the full-row support $S_m^{(i)}=\\{r\\in\\mathbb{Z}:\\eta_m^{(i)}(r)=1\\}$. Define the signed difference\n$$\\epsilon(m)=|S_m^{(30)}|-|S_m^{(22)}|.$$\nIs $\\epsilon(m)$ nonpositive exactly at the positive Mersenne times? That is, does\n$$\\forall m\\in\\mathbb{Z}_{\\ge 1},\\qquad \\epsilon(m)\\le 0\\ \\Longleftrightarrow\\ \\exists k\\in\\mathbb{Z}_{\\ge 1}\\ \\text{such that }m=2^k-1$$\nhold?",
+      "title": "The Rule 30 and Rule 22 Mersenne sign pattern (Chan-López–Martín-Ruiz)"
+    },
+    "zh": {
+      "contribution": "用正行号上的双条件形式化偏差非正与正梅森行号是否恰好对应。",
+      "credit": "E. Chan-López 与 A. Martín-Ruiz 报告有限范围内的规律并提出普遍精确性问题。后续形式化否证归功于 TrureTuring。",
+      "motivation": "以规则 22 为对称参照，比较从同一单种子出发时两条规则的整行活跃格点数。",
+      "statement": "在整数格点 $\\mathbb{Z}$ 上，以原点为唯一活跃格点，分别按规则 30 和规则 22 演化。对 $i\\in\\{30,22\\}$，记 $\\eta_m^{(i)}(r)$ 为演化 $m$ 步后格点 $r$ 的状态，整行支撑集为 $S_m^{(i)}=\\{r\\in\\mathbb{Z}:\\eta_m^{(i)}(r)=1\\}$。定义有符号的差\n$$\\epsilon(m)=|S_m^{(30)}|-|S_m^{(22)}|.$$\n$\\epsilon(m)$ 是否恰好在正梅森行号处非正？也就是说，下式是否成立？\n$$\\forall m\\in\\mathbb{Z}_{\\ge 1},\\qquad \\epsilon(m)\\le 0\\ \\Longleftrightarrow\\ \\exists k\\in\\mathbb{Z}_{\\ge 1},\\ m=2^k-1.$$",
+      "title": "规则 30 与规则 22 的梅森行号符号规律（Chan-López–Martín-Ruiz）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061948-F5E8-Rule30Rule22MersenneSignPattern",
+  "review_scope": {
+    "boundary_cases": "Time zero supplies the seed. The target begins with row one and exponent one, and the nonpositive comparison includes zero as at the first three positive Mersenne times.",
+    "correspondence": {
+      "conclusion": "For every positive m, the integer difference of the Rule 30 and Rule 22 counts is nonpositive exactly when m = 2^k − 1 for a positive exponent k.",
+      "correspondence": "The audited Lean definitions use Bool-valued integer rows, Set.ncard for their full supports and integer subtraction for epsilon. The target gives the exactness reading of the question as an unbounded biconditional.",
+      "definitions": "Definitions of the synchronous row, the two Boolean rules, full-row support and signed deviation follow sections 1–3 and equation (11) of section 7.",
+      "hypotheses": "Both rules act on the integer lattice from the single active origin. Time in the questioned equivalence is positive.",
+      "reviewer": "site-review-V5_n27vb2QpkSEYUdVdjR4EbxC8cn2DSgqdPcgM5Jeg",
+      "scope": "The question extends the finite nonpositivity pattern. The strict-negativity assertion at Mersenne indices for every k ≥ 4 is an independent aspect of Remark 3 with no resolution in this citation.",
+      "source_statement": "In arXiv:2604.00165v3, section 9, page 15 asks whether the sign pattern of Remark 3 is exact for all k. Remark 3 on page 11 reports a finite nonpositivity pattern using the word precisely."
+    },
+    "dependencies": "The target uses Mathlib integer, natural, Boolean and finite-set cardinality operations. Quiescence and the seed imply full-support finiteness under the recurrence.",
+    "domains": "The lattice coordinates and signed deviation are integers. Time and exponent are naturals, with positive guards in the biconditional. Local states are Booleans.",
+    "nonvacuity": "The explicitly defined rows give finite full supports at each time, and time one satisfies the positive-time guard with Mersenne witness k = 1.",
+    "preparer": "site-publication-eb9cb426c0001867f3a3049b53243d3042adc2ea",
+    "reviewer": "site-review-V5_n27vb2QpkSEYUdVdjR4EbxC8cn2DSgqdPcgM5Jeg",
+    "source_sha256": "80e6191da10ea2ff7610d35d730935e3a8395bffe8f1fbbf5c08e82943ee95ca",
+    "target_digest": "b2f1ded62c8d2fb29d123603830988387934ba2ca293e4447056b4bc43436ff2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "E. Chan-López",
+      "A. Martín-Ruiz"
+    ],
+    "locator": "arXiv:2604.00165v3, §9, p. 15, “Is the sign pattern of Remark 3 exact for all k?” The nonpositivity pattern is stated in Remark 3, §7, p. 11.",
+    "path": "README.md",
+    "prior_credit": "Chan-López and Martín-Ruiz report the finite observation through row 256 in Remark 3. TrureTuring’s fixed theorem result refutes the universal biconditional at row 767, where the full-row counts are 763 for Rule 30 and 768 for Rule 22.",
+    "revision": "eb9cb426c0001867f3a3049b53243d3042adc2ea",
+    "sha256": "80e6191da10ea2ff7610d35d730935e3a8395bffe8f1fbbf5c08e82943ee95ca"
+  },
+  "source_digest": "80e6191da10ea2ff7610d35d730935e3a8395bffe8f1fbbf5c08e82943ee95ca",
+  "sources": {
+    "README.md": {
+      "sha256": "80e6191da10ea2ff7610d35d730935e3a8395bffe8f1fbbf5c08e82943ee95ca"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Single-seed evolution at every integer site. -/\ndef rule30Rule22Row (g : Bool → Bool → Bool → Bool) : ℕ → ℤ → Bool\n  | 0, r => decide (r = 0)\n  | m + 1, r => g (rule30Rule22Row g m (r - 1)) (rule30Rule22Row g m r)\n      (rule30Rule22Row g m (r + 1))\n\n/-- The Boolean rules in Proposition 1 and equation (1). -/\ndef rule30Rule22G30 (a b c : Bool) : Bool := a ^^ b ^^ c ^^ (b && c)\n\ndef rule30Rule22G22 (a b c : Bool) : Bool := a ^^ b ^^ c ^^ (a && b && c)\n\n/-- Count active cells over the full row in Definition 2. -/\nnoncomputable def rule30Rule22SupportCard (g : Bool → Bool → Bool → Bool) (m : ℕ) : ℕ :=\n  Set.ncard {r : ℤ | rule30Rule22Row g m r = true}\n\n/-- The signed difference in equation (11). -/\nnoncomputable def rule30Rule22Eps (m : ℕ) : ℤ :=\n  (rule30Rule22SupportCard rule30Rule22G30 m : ℤ) -\n    (rule30Rule22SupportCard rule30Rule22G22 m : ℤ)\n\n/-- Does the nonpositivity pattern in Remark 3 hold at every positive time? -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 1 ≤ m → (rule30Rule22Eps m ≤ 0 ↔ ∃ k : ℕ, 1 ≤ k ∧ m = 2 ^ k - 1)\n",
+    "state": "preparing",
+    "target_digest": "b2f1ded62c8d2fb29d123603830988387934ba2ca293e4447056b4bc43436ff2"
+  },
+  "target_id": "proposition"
+}
